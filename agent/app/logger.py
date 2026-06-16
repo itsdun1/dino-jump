@@ -20,7 +20,11 @@ class MoveLogger:
             "clock": state.clock,
             "status": state.status,
             "model": model,
-            "decision": {"jump": decision.jump, "reason": decision.reason},
+            "decision": {
+                "jump": decision.jump,
+                "duration": decision.duration,
+                "reason": decision.reason,
+            },
             "state": state.model_dump(),
         }
         with open(self.path, "a", encoding="utf-8") as f:
