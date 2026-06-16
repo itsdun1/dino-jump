@@ -1,0 +1,115 @@
+:root {
+  --tick: 1s;          /* updated from each state's refresh_interval */
+  --unit: 46px;        /* px per game unit */
+  --origin: 30px;      /* x=0 maps to this left offset */
+  --jump: 92px;        /* how high the dino rises */
+  --fg: #535353;
+  --bg: #f7f7f7;
+  --line: #d0d0d0;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: -apple-system, "Segoe UI", Roboto, system-ui, sans-serif;
+  background: #fafafa;
+  color: var(--fg);
+  display: flex;
+  justify-content: center;
+}
+
+.app { width: min(920px, 96vw); padding: 24px 12px 40px; }
+
+h1 { font-size: 24px; margin: 0 0 12px; }
+
+.hud {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  font-size: 14px;
+  margin-bottom: 10px;
+}
+.hud b { font-variant-numeric: tabular-nums; }
+.hud .gid b { font-family: ui-monospace, monospace; font-size: 12px; }
+
+.track {
+  position: relative;
+  height: 220px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.ground {
+  position: absolute;
+  left: 0; right: 0; bottom: 40px;
+  border-bottom: 2px solid var(--line);
+}
+
+.dino {
+  position: absolute;
+  left: var(--origin);
+  bottom: 42px;
+  width: 66px;
+  height: auto;
+  image-rendering: pixelated;
+  transition: bottom 0.22s ease-out;
+  z-index: 2;
+}
+.dino.airborne { bottom: calc(42px + var(--jump)); }
+
+.obstacle {
+  position: absolute;
+  bottom: 42px;
+  height: 40px;
+  background: #6b8e3d;          /* cactus-ish green */
+  border: 2px solid #4d6a2a;
+  border-radius: 3px;
+  transition: left var(--tick) linear;
+  z-index: 1;
+}
+.obstacle.passed { opacity: 0.35; }
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: none;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: rgba(247, 247, 247, 0.88);
+  z-index: 3;
+}
+.overlay.show { display: flex; }
+.overlay .msg { font-size: 30px; font-weight: 700; }
+.overlay .sub { font-size: 15px; }
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 16px;
+}
+.btn {
+  font-size: 14px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: #fff;
+  cursor: pointer;
+}
+.btn:hover { background: #f0f0f0; }
+.btn.primary { background: var(--fg); color: #fff; border-color: var(--fg); }
+.btn.primary:hover { background: #404040; }
+.opt { font-size: 13px; display: inline-flex; align-items: center; gap: 6px; }
+.opt input[type="number"] { width: 90px; padding: 4px 6px; }
+
+.hint { font-size: 13px; color: #888; margin-top: 16px; line-height: 1.5; }
+kbd {
+  background: #eee; border: 1px solid #ccc; border-radius: 4px;
+  padding: 1px 6px; font-family: ui-monospace, monospace;
+}

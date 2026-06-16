@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🦖 Dino Jump</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <main class="app">
+    <h1>🦖 Dino Jump</h1>
+
+    <div class="hud">
+      <span>Score <b id="score">0</b></span>
+      <span>Clock <b id="clock">0</b></span>
+      <span>Cleared <b id="passed">0/0</b></span>
+      <span>Status <b id="status">—</b></span>
+      <span class="gid">Game <b id="gid">—</b></span>
+    </div>
+
+    <div id="track" class="track">
+      <div class="ground"></div>
+      <img id="dino" class="dino" src="assets/dino.png" alt="dino" />
+      <div id="overlay" class="overlay">
+        <div class="msg">Game Over</div>
+        <div class="sub"></div>
+        <button id="restartBtn" class="btn">Restart</button>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button id="startBtn" class="btn primary">Start / Restart</button>
+      <button id="jumpBtn" class="btn">Jump (hold Space)</button>
+      <label class="opt"><input type="checkbox" id="fixed" /> Fixed course</label>
+      <label class="opt">Seed <input type="number" id="seed" placeholder="random" /></label>
+    </div>
+
+    <p class="hint"><b>Hold</b> <kbd>Space</kbd> to jump — a quick tap clears a narrow obstacle and
+      lands fast, hold longer to clear a wide one. Obstacles scroll right → left; time your jump so
+      you're airborne as each block passes.</p>
+  </main>
+
+  <script src="js/api.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>

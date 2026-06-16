@@ -1,0 +1,33 @@
+# --- secrets / env (NEVER commit) ---
+.env
+.env.*
+!.env.example
+*.env
+!*.env.example
+
+# --- python ---
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# --- node (frontend tooling, if any) ---
+node_modules/
+
+# --- runtime logs / data ---
+logs/
+*.log
+*.jsonl
+
+# --- editor / OS / tooling ---
+.DS_Store
+.idea/
+.vscode/
+.qodo/
